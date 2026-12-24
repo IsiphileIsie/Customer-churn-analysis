@@ -1,4 +1,3 @@
-
 import streamlit as st
 from src.database import load_customer_data
 
