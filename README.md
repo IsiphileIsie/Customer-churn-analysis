@@ -8,7 +8,9 @@ This project analyses customer data from a telecommunications company to identif
 
 The project combines data cleaning, exploratory data analysis, statistical hypothesis testing, SQL-based data analysis, and machine learning to generate insights into customer behaviour. It also explores model interpretability techniques to understand the factors influencing churn predictions.
 
-The ultimate goal is to provide actionable insights that can help the business identify at-risk customers and make more informed customer retention decisions.
+In addition to the analytical work, the project includes an interactive **Streamlit dashboard** that allows users to explore customer churn patterns, examine statistical and machine learning results, filter customer records, and generate churn predictions using the selected model.
+
+The ultimate goal is to provide actionable insights that can help businesses identify at-risk customers and make more informed customer retention decisions.
 
 ## Business Problem
 
@@ -33,6 +35,8 @@ The main objectives of this project are to:
 - Develop and evaluate machine learning models for predicting customer churn.
 - Compare model performance using appropriate classification metrics.
 - Apply model interpretability techniques to understand the factors influencing churn predictions.
+- Develop an interactive dashboard to present analytical findings.
+- Implement a customer churn prediction feature using the selected machine learning model.
 - Translate analytical findings into actionable business recommendations.
 
 ## Dataset Description
@@ -58,28 +62,33 @@ The target variable, `Churn`, is used to distinguish between customers who staye
 The project follows a structured data analysis and machine learning workflow.
 
 ### 1. Data Cleaning and Preparation
+
 - Loaded the telecommunications dataset.
 - Inspected the dataset for missing values, duplicates and inconsistent data types.
 - Cleaned whitespace-only values in the `TotalCharges` column.
 - Converted relevant columns to appropriate data types.
 
 ### 2. Exploratory Data Analysis (EDA)
+
 - Examined the distribution of customer churn.
 - Analysed relationships between customer demographics, subscribed services, account information and churn.
 - Used descriptive statistics and visualisations to identify patterns associated with customer churn.
 
 ### 3. Statistical Analysis
+
 - Applied Chi-square tests to investigate associations between categorical variables and customer churn.
 - Used Mann–Whitney U tests to compare numerical variables between customers who churned and those who stayed.
 - Applied Cramér's V to assess the strength of associations between categorical variables.
 
 ### 4. Data Preprocessing
+
 - Separated the dataset into training and testing sets using stratified sampling.
 - Standardised numerical features using `StandardScaler`.
 - Encoded categorical features using `OneHotEncoder`.
 - Prepared the processed data for machine learning.
 
 ### 5. Machine Learning
+
 - Developed Logistic Regression and Balanced Logistic Regression models.
 - Investigated classification threshold optimisation.
 - Applied AIC-based feature selection.
@@ -87,14 +96,28 @@ The project follows a structured data analysis and machine learning workflow.
 - Compared model performance using classification metrics.
 
 ### 6. Model Evaluation and Interpretability
+
 - Evaluated models using accuracy, precision, recall, F1-score and ROC-AUC.
 - Selected Balanced Logistic Regression based on its ability to identify customers likely to churn.
 - Used Logistic Regression coefficients and SHAP to interpret model predictions and identify influential customer attributes.
 
-### 7. Business Recommendations
+### 7. Interactive Dashboard Development
+
+Developed a multipage Streamlit application to make the project's findings and predictive capabilities accessible through an interactive interface.
+
+The dashboard includes:
+
+1. **Dashboard Overview:** Presents key customer metrics and an overview of customer churn.
+2. **Exploratory Data Analysis:** Provides visualisations of churn distribution and churn rates across different customer attributes.
+3. **Statistical Analysis:** Presents hypothesis testing results, statistical significance and association strengths.
+4. **Machine Learning:** Displays model comparisons, evaluation metrics, coefficient analysis and SHAP feature importance.
+5. **Customer Explorer:** Allows users to filter customer records by contract type and churn status.
+6. **Churn Prediction:** Allows users to enter customer information and generate a churn prediction with an estimated churn probability.
+
+### 8. Business Recommendations
+
 - Translated analytical findings into customer retention recommendations.
 - Considered the trade-off between identifying potential churners and the cost of retention interventions.
-
 
 ## Technologies and Tools
 
@@ -114,18 +137,84 @@ The project uses the following technologies and tools:
 | SQL | Database querying and data analysis |
 | SQLite | Relational database management |
 | Jupyter Notebook | Interactive analysis and documentation |
+| Streamlit | Interactive dashboard development |
+| Joblib | Saving and loading trained machine learning artifacts |
 | Git and GitHub | Version control and project management |
 | VS Code | Development environment |
 
+## Interactive Streamlit Dashboard
+
+The project includes a multipage Streamlit dashboard that presents the analytical findings and allows users to interact with the customer dataset and churn prediction model.
+
+### Dashboard Features
+
+#### 1. Dashboard Overview
+
+Provides a summary of the customer dataset through key performance indicators and churn distribution visualisations.
+
+#### 2. Exploratory Data Analysis
+
+Allows users to explore customer churn patterns through visualisations showing churn rates across:
+
+- Contract types.
+- Gender.
+- Senior citizen status.
+- Payment methods.
+
+#### 3. Statistical Analysis
+
+Presents the results of the statistical hypothesis tests, including Chi-square tests, Mann–Whitney U tests and Cramér's V.
+
+#### 4. Machine Learning
+
+Displays the performance of the developed classification models and provides insights into the selected model through coefficient analysis and SHAP feature importance.
+
+#### 5. Customer Explorer
+
+Allows users to interactively filter customer records using:
+
+- Contract type.
+- Churn status.
+
+The filtered customer records are displayed in a dataframe.
+
+#### 6. Churn Prediction
+
+Allows users to enter customer attributes and generate a churn prediction using the saved Balanced Logistic Regression model.
+
+The prediction page collects customer demographic, service and account information and displays:
+
+- Predicted customer outcome (likely to churn or likely to stay).
+- Estimated churn probability.
+- A brief interpretation of the prediction.
+
+The prediction feature uses the same fitted preprocessing object and trained model saved during model development.
+
+**Note:** The displayed probability is a model-based estimate and may not be perfectly calibrated. Predictions should support, rather than replace, business judgement.
+
 ## Project Structure
+
+```text
 customer-churn-analysis/
+│
+├── app.py
+│
+├── pages/
+│   ├── 1_Exploratory_Data_Analysis.py
+│   ├── 2_Statistical_Analysis.py
+│   ├── 3_Machine_Learning.py
+│   ├── 4_Customer_Explorer.py
+│   └── 5_Churn_Prediction.py
+│
 ├── data/
 │   ├── raw/
 │   │   └── customer_raw_data.csv
 │   └── processed/
 │       └── customer_cleaned_data.csv
+│
 ├── database/
 │   └── customer_churn.db
+│
 ├── figures/
 │   ├── balanced_logistic_confusion_matrix.png
 │   ├── churn_rate_by_contract.png
@@ -133,22 +222,34 @@ customer-churn-analysis/
 │   ├── model_performance_comparison.png
 │   ├── shap_feature_importance.png
 │   └── shap_summary_plot.png
+│
+├── models/
+│   ├── balanced_logistic_regression.joblib
+│   └── churn_preprocessor.joblib
+│
 ├── notebooks/
 │   └── customer_churn_analysis.ipynb
+│
 ├── reports/
 │   └── data_dictionary.md
+│
 ├── sql/
 │   ├── create_tables.sql
 │   └── analysis_queries.sql
+│
 ├── src/
 │   ├── data_cleaning.py
 │   ├── database.py
 │   ├── exploratory_analysis.py
 │   ├── model_evaluation.py
 │   ├── model_training.py
-│   └── preprocessing.py
+│   ├── preprocessing.py
+│   └── save_prediction_model.py
+│
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
+```
 
 ## Model Performance and Results
 
@@ -183,7 +284,6 @@ The use of class weighting helped address the imbalance between customers who ch
 
 However, the improvement in recall came with a reduction in precision, resulting in more false-positive predictions. This trade-off is important when considering the cost and allocation of customer retention resources.
 
-
 ## Key Findings
 
 The exploratory, statistical and predictive analyses revealed several important patterns associated with customer churn:
@@ -214,7 +314,6 @@ Based on the findings, the following recommendations could help improve customer
 
 These recommendations provide a starting point for data-driven customer retention strategies. Further evaluation using real campaign outcomes would be necessary to establish their effectiveness.
 
-
 ## Installation and Setup
 
 Follow these steps to set up the project locally.
@@ -242,11 +341,15 @@ source venv/bin/activate
 
 Windows (Command Prompt):
 
+```bash
 venv\Scripts\activate.bat
+```
 
 Windows (PowerShell):
 
+```powershell
 .\venv\Scripts\Activate.ps1
+```
 
 ### 4. Install the required dependencies
 
@@ -260,14 +363,37 @@ pip install -r requirements.txt
 jupyter notebook notebooks/customer_churn_analysis.ipynb
 ```
 
-The notebook contains the complete analysis, from data cleaning and exploratory analysis through statistical testing, model development, evaluation, and interpretability.
+The notebook contains the complete analysis, from data cleaning and exploratory analysis through statistical testing, model development, evaluation and interpretability.
 
+### 6. Run the Streamlit Dashboard
+
+From the project root directory, run:
+
+```bash
+streamlit run app.py
+```
+
+Streamlit will launch the application in your web browser.
+
+The dashboard provides access to all six pages, including the interactive churn prediction feature.
+
+### 7. Recreate the Saved Prediction Model (Optional)
+
+The repository includes the trained model and fitted preprocessing artifacts in the `models/` directory.
+
+If these artifacts need to be regenerated, run:
+
+```bash
+python -m src.save_prediction_model
+```
+
+This script loads and cleans the customer data, applies the original stratified train-test split and preprocessing configuration, trains the Balanced Logistic Regression model, and saves the fitted model and preprocessor in the `models/` directory.
 
 ## Visualisations and Results
 
 ### 1. Model Performance Comparison
 
-Compares Precision, Recall and F1-score across the seven machine learning models evaluated.
+Compares Precision, Recall and F1-score across the machine learning models evaluated.
 
 ![Model Performance Comparison](figures/model_performance_comparison.png)
 
@@ -301,7 +427,6 @@ Ranks features according to their mean absolute SHAP values, highlighting the fe
 
 ![SHAP Feature Importance](figures/shap_feature_importance.png)
 
-
 ## SQL and Database Analysis
 
 The project uses SQLite to store and analyse customer information. The database contains a `customers` table with 21 columns covering customer demographics, subscribed services, account information, billing details and churn status.
@@ -329,7 +454,6 @@ The project includes 10 SQL queries designed to answer business-related question
 
 The queries are available in `sql/analysis_queries.sql`.
 
-
 ### Accessing the SQLite Database
 
 The SQLite database is included in the repository at `database/customer_churn.db`.
@@ -355,7 +479,6 @@ sqlite3 database/customer_churn.db "PRAGMA table_info(customers);"
 The database contains 7,043 customer records stored in the `customers` table.
 
 The SQL schema and analysis queries are provided in the `sql/` directory.
-
 
 ### Accessing the Database Through Python
 
@@ -396,12 +519,22 @@ print(results)
 
 The database connection is automatically closed after each data retrieval operation.
 
-
 ## Project Limitations
 
 - **Dataset scope:** The analysis uses a single telecom customer dataset containing 7,043 records. The findings may not generalise to other telecom providers or customer populations.
 - **Class imbalance:** Customers who stayed represent approximately 73.46% of the dataset, while customers who churned represent 26.54%. This imbalance affects model performance and the interpretation of evaluation metrics.
 - **Model trade-offs:** The selected Balanced Logistic Regression model achieves a churn recall of 78.34%, but its precision is 50.43%. This means some customers identified as likely to churn may not actually leave.
+- **Probability calibration:** The class-weighted model's predicted probabilities may not be perfectly calibrated and should be interpreted as model estimates rather than guaranteed churn probabilities.
 - **Association versus causation:** The statistical findings and model interpretations identify relationships between customer characteristics and churn. They do not establish that these characteristics directly cause customers to leave.
 - **Model evaluation:** Performance was evaluated using a stratified train-test split. Further validation on new customer data would help assess how well the model generalises to unseen populations.
 - **Operational deployment:** The model has not yet been integrated into a live customer retention system. Its predictions would need to be monitored and evaluated before being used for operational decisions.
+
+## Conclusion
+
+This project demonstrates how data analysis, statistical testing and machine learning can be combined to investigate customer churn and identify customers who may be at risk of leaving a telecommunications company.
+
+The analysis identified several customer characteristics associated with churn, while the Balanced Logistic Regression model provided a predictive approach that prioritises identifying potential churners.
+
+The addition of the Streamlit dashboard makes the project's findings more accessible by providing interactive visualisations, customer filtering and individual churn predictions.
+
+Overall, the project demonstrates an end-to-end data analytics and machine learning workflow, from data preparation and exploratory analysis to model development, interpretation and interactive application development.
